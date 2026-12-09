@@ -23,4 +23,5 @@ COPY --from=builder /opt/sedona64 /opt/sedona64
 SHELL ["/bin/bash", "-c"]
 RUN mkdir -p /app; chmod +x /opt/sedona64/tools/docker/entrypoint.sh
 ENTRYPOINT ["/opt/sedona64/tools/docker/entrypoint.sh"]
+WORKDIR /app
 EXPOSE  8080 1876/udp
