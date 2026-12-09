@@ -32,5 +32,6 @@
   <target name="math" />
   <target name="timing" />
   <target name="pricomp" />
+  <target name="communityMQTT" />
 
 </sedonaDir>

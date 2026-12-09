@@ -34,6 +34,7 @@
   <depend on="timing 1.2"        test="true" />
   <depend on="types 1.2"         test="true" />
   <depend on="pricomp 1.2"       test="true" />
+  <depend on="communityMQTT 1.2" />
 
 </sedonaCode>
 
