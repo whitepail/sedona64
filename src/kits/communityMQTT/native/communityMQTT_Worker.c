@@ -303,6 +303,7 @@ void * workerThreadFunc(void * pThreadData)
   pthread_setspecific(thread_key, pSession);
 
   log_info(" * [MQTTService] MQTT worker thread started %x", (unsigned int)pSession);
+  log_set_level(2);
   while (true) 
   {
     Payload * pPayload = curPayload(pSession);
