@@ -33,13 +33,13 @@ jobs:
           - 1883:1883
         # Mosquitto 2.0+ requires explicit listener and anonymous settings to accept external CI traffic
         options: >-
-          --health-cmd="mosquitto_sub -t '$$SYS/#' -C 1 -i healthcheck -W 3"
+          --health-cmd="mosquitto_sub -t '$$SYS/#' -C 1 -i healthcheck -W 3 || exit 1"
           --health-interval=5s
           --health-timeout=3s
           --health-retries=5
         # Override default entrypoint to inject a quick config
         entrypoint: /bin/sh
-        command: -c "printf 'listener 1883\nallow_anonymous true\n' > /tmp/mosquitto.conf && /usr/sbin/mosquitto -c /tmp/mosquitto.conf"
+        command: -c "printf 'listener 1883\nallow_anonymous true\n' > /tmp/mosquitto.conf && /usr/sbin/mosquitto -d -c /tmp/mosquitto.conf"
 
     strategy:
       fail-fast: false
