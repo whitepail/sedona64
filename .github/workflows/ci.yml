@@ -33,7 +33,7 @@ jobs:
           - 1883:1883
         # Mosquitto 2.0+ requires explicit listener and anonymous settings to accept external CI traffic
         options: >-
-          --health-cmd="mosquitto_sub -t '$$SYS/#' -C 1 -i healthcheck -W 3 || exit 1"
+          --health-cmd="mosquitto_sub -t '$$SYS/#' -C 1 -i healthcheck -W 3"
           --health-interval=5s
           --health-timeout=3s
           --health-retries=5
